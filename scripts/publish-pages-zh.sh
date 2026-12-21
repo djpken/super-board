@@ -10,6 +10,7 @@ mkdir -p "$site"/assets "$site"/skill-map "$site"/onboarding "$site"/impeccable 
 cp diagrams/assets/*.png "$site"/assets/
 cp diagrams/visual/skill-map.html "$site"/skill-map/index.html
 cp -R diagrams/visual/examples "$site"/skill-map/examples
+cp scripts/zh-TW/previews/*.png "$site"/skill-map/examples/
 cp diagrams/onboarding/index.html "$site"/onboarding/index.html
 cp diagrams/impeccable/index.html "$site"/impeccable/index.html
 cp diagrams/pstack/index.html "$site"/pstack/index.html
@@ -17,6 +18,7 @@ cp diagrams/mattpocock/index.html "$site"/mattpocock/index.html
 cp diagrams/security-audit/index.html "$site"/security-audit/index.html
 cp diagrams/sdlc-template/index.html "$site"/sdlc-template/index.html
 cp diagrams/writing-standard/reference.html "$site"/writing-standard/index.html
+python3 scripts/zh-TW/localize.py "$site"
 python3 diagrams/_shared/stamp_version.py "$site" "$(cat VERSION)"
 touch "$site"/.nojekyll
 
@@ -46,7 +48,7 @@ cat > "$site"/index.html <<'HTML'
 </style>
 <body>
 <nav><strong>super-board · 繁體中文版</strong><a href="#quick-start">快速開始</a>
-<a href="skill-map/">技能地圖（英文）</a><a href="onboarding/">設定模擬器（英文）</a>
+<a href="skill-map/">技能地圖</a><a href="onboarding/">設定模擬器</a>
 <a href="https://github.com/djpken/super-board">GitHub</a></nav>
 <main>
 HTML
