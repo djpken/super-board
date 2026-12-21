@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>super-board 台灣繁體中文版 · 安裝與使用指南</title>
+<link rel="icon" href="docs/assets/logo.svg">
+<style>
+  body{max-width:940px;margin:auto;padding:0 5vw 4rem;color:#172838;background:#fcfcfa;font:17px/1.8 system-ui,sans-serif}
+  nav{display:flex;gap:1rem;flex-wrap:wrap;padding:1rem 0;border-bottom:1px solid #cad8d8;margin-bottom:3rem}
+  nav strong{margin-right:auto}a{color:#006963;text-underline-offset:3px}
+  h1,h2,h3{line-height:1.35}h1{font-size:2.8rem;margin:.4em 0}
+  h2{margin-top:2em;padding-top:1em;border-top:1px solid #cad8d8}
+  pre,code{font-size:.9em}code{overflow-wrap:anywhere;background:#eaf1ef;padding:.15em .3em;border-radius:4px}
+  pre{background:#152c36;color:#edfffa;padding:1rem;overflow:auto;border-radius:10px}
+  pre code{background:none}table{display:block;overflow:auto;border-collapse:collapse}
+  th,td{text-align:left;padding:.6rem;border:1px solid #cad8d8}th{background:#eaf1ef}
+  img{max-width:100%;height:auto}.anchor{display:none}
+</style>
+<body>
+<nav><strong>super-board · 繁體中文版</strong><a href="#quick-start">快速開始</a>
+<a href="skill-map/">技能地圖（英文）</a><a href="onboarding/">設定模擬器（英文）</a>
+<a href="https://github.com/djpken/super-board">GitHub</a></nav>
+<main>
+<div align="center">
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/djpken/super-board/blob/main/docs/assets/logo.svg"><img src="docs/assets/logo.svg" width="88" height="88" alt="super-board 看板標誌" style="max-width: 100%; height: auto; max-height: 88px;"></a>
+<div class="markdown-heading"><h1 class="heading-element">super-board</h1><a id="super-board" class="anchor" aria-label="Permalink: super-board" href="#super-board"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>把任務移到 Ready，看板就會自動開發、測試、審查，通過檢查後合併 PR。</strong></p>
+<p>9 個技能（手動執行 5 個，看板自動執行 4 個） · 9 個指令 · 6 個防護掛鉤</p>
+<p>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/87ec1f0951ea71bbbdd41274b2589f8a38812e7817dfeaa5bfc0ed5994906e25/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f76657273696f6e2d332e332e302d3166383833643f7374796c653d666c61742d737175617265"><img alt="版本" src="https://camo.githubusercontent.com/87ec1f0951ea71bbbdd41274b2589f8a38812e7817dfeaa5bfc0ed5994906e25/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f76657273696f6e2d332e332e302d3166383833643f7374796c653d666c61742d737175617265" data-canonical-src="https://img.shields.io/badge/version-3.3.0-1f883d?style=flat-square" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4df1629ba02c3ca13a22dd10749ae344f823f3f245c923c189b713f83d521ccf/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f436c61756465253230436f64652d736b696c6c732d6439373735373f7374796c653d666c61742d737175617265"><img alt="執行環境" src="https://camo.githubusercontent.com/4df1629ba02c3ca13a22dd10749ae344f823f3f245c923c189b713f83d521ccf/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f436c61756465253230436f64652d736b696c6c732d6439373735373f7374796c653d666c61742d737175617265" data-canonical-src="https://img.shields.io/badge/Claude%20Code-skills-d97757?style=flat-square" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d9108406be1ba1471e60dc8c068df9a8125c2b6f22112e380c02964fe9a2ef85/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d3039363964613f7374796c653d666c61742d737175617265"><img alt="授權條款" src="https://camo.githubusercontent.com/d9108406be1ba1471e60dc8c068df9a8125c2b6f22112e380c02964fe9a2ef85/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d3039363964613f7374796c653d666c61742d737175617265" data-canonical-src="https://img.shields.io/badge/license-MIT-0969da?style=flat-square" style="max-width: 100%;"></a>
+</p>
+<p><a href="https://erictechpro.github.io/super-board/" rel="nofollow"><strong>🌐 上游專案網站</strong></a></p>
+<p>⭐ 覺得實用就幫專案加顆星 · <a href="https://www.skool.com/erictech" rel="nofollow">加入社群，參加每週直播或取得設定協助</a> · <a href="https://youtu.be/aggJvNZxfKA" rel="nofollow">▶ 觀看操作示範</a></p>
+<p><a href="#install">安裝</a> · <a href="#quick-start">快速開始</a> · <a href="#how-it-works">運作方式</a> · <a href="#skills">技能</a> · <a href="#commands">指令</a> · <a href="#guards--hooks">防護機制</a></p>
+</div>
+<p align="center"><a href="./skill-map/" rel="nofollow"><img src="docs/assets/skill-map.png" alt="開啟互動式技能地圖" width="100%" style="max-width: 100%;"></a></p>
+<p align="center"><sub>點選地圖開啟互動版，可縮放、平移或查看節點。</sub></p>
+<p>這是 <a href="https://github.com/EricTechPro/super-board">Eric Tech 的 super-board</a> 台灣正體中文版。九個技能預設用台灣正體中文（zh-TW）提問、說明進度及撰寫報告。你可以指定其他語言。指令、看板欄位、固定英文標記和機器解析格式維持原樣。</p>
+<p><a id="install"></a></p>
+<div class="markdown-heading"><h2 class="heading-element">安裝</h2><a id="安裝" class="anchor" aria-label="Permalink: 安裝" href="#安裝"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>開始前請確認以下設定。</p>
+<ul>
+<li>[ ] 安裝 Claude Code 和 GitHub CLI，執行 <code>gh auth refresh -s project,read:project,repo</code> 授權存取看板。</li>
+<li>[ ] 在 <code>/config</code> 開啟動態工作流程。詳見<a href="https://github.com/djpken/super-board/blob/main/docs/super-board/README.md#backends">執行後端</a>。</li>
+<li>[ ] 在設定檔填入專案的 <code>verify_commands</code>，供合併前驗證使用。詳見<a href="https://github.com/djpken/super-board/blob/main/docs/super-board/README.md#setup-notes">設定說明</a>。</li>
+</ul>
+<p>在專案目錄執行下列指令，預設下載 <code>djpken/super-board</code> 的 <code>main</code> 分支。</p>
+<div class="highlight highlight-source-shell"><pre>curl -fsSL https://raw.githubusercontent.com/djpken/super-board/main/get.sh <span class="pl-k">|</span> bash</pre></div>
+<p>也可以在 Claude Code 安裝外掛。</p>
+<pre><code>/plugin marketplace add djpken/super-board
+/plugin install super-board@super-board
+</code></pre>
+<blockquote>
+<p>[!NOTE]
+外掛只包含技能。執行 <code>/super-board:super-board onboard</code>，讓 🔍 Checks 補裝防護掛鉤、腳本與工作流程。安裝程式會檢查 Claude Code、<code>gh</code>、<code>jq</code>、Bash 3.2 以上版本及 Python 3.9 以上版本。</p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element">安全性檢查</h3><a id="安全性檢查" class="anchor" aria-label="Permalink: 安全性檢查" href="#安全性檢查"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>執行時機</th>
+<th>檢查範圍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/skills/pr-security-review/README.md"><code>pr-security-review</code></a></td>
+<td>QA 會檢查每個 PR。發現漏洞就退回 Build。</td>
+<td>比對 PR 與基底分支，只回報有充分證據且可利用的漏洞。移植自 Anthropic 的 <a href="https://github.com/anthropics/claude-code-security-review">claude-code-security-review</a>。</td>
+</tr>
+<tr>
+<td><code>security-audit</code></td>
+<td>只在你執行 <code>/security-audit</code> 時啟動。</td>
+<td>深入檢查整個儲存庫。安裝時透過 <code>npx skills</code> 下載 Cloudflare 的 <a href="https://github.com/cloudflare/security-audit-skill">security-audit-skill</a>。</td>
+</tr>
+</tbody>
+</table>
+<p>使用 <code>--no-helper-skills</code> 可略過下載輔助技能，之後再用 <code>/super-board onboard</code> 補裝。Claude Code 內建的 <code>/security-review</code> 維持原樣。</p>
+<p>使用 Codex 或 OpenCode 時，請先查看<a href="https://github.com/djpken/super-board/blob/main/docs/hosts.md">支援環境</a>的測試版本、登入方式與限制。</p>
+<p>若開啟執行後校準，選定的任務完成且通過驗證後，可交由已安裝的 <code>calibrate</code> 更新明確授權的既有技能原始檔。套件未內附私人技能。詳見<a href="https://github.com/djpken/super-board/blob/main/skills/super-board/references/calibration.md">執行後校準</a>。</p>
+<p><a id="quick-start"></a></p>
+<div class="markdown-heading"><h2 class="heading-element">快速開始</h2><a id="快速開始" class="anchor" aria-label="Permalink: 快速開始" href="#快速開始"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element">1. 在專案目錄安裝</h3><a id="1-在專案目錄安裝" class="anchor" aria-label="Permalink: 1. 在專案目錄安裝" href="#1-在專案目錄安裝"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="highlight highlight-source-shell"><pre>curl -fsSL https://raw.githubusercontent.com/djpken/super-board/main/get.sh <span class="pl-k">|</span> bash</pre></div>
+<div class="markdown-heading"><h3 class="heading-element">2. 在 Claude Code 設定看板</h3><a id="2-在-claude-code-設定看板" class="anchor" aria-label="Permalink: 2. 在 Claude Code 設定看板" href="#2-在-claude-code-設定看板"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<pre><code>/super-board onboard
+</code></pre>
+<p>依序完成環境檢查、GitHub、看板、分支、AGENTS.md、政策、錯誤來源及最後確認。按 <kbd>Enter</kbd> 採用建議值。</p>
+<div class="markdown-heading"><h3 class="heading-element">3. 開始處理任務</h3><a id="3-開始處理任務" class="anchor" aria-label="Permalink: 3. 開始處理任務" href="#3-開始處理任務"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>將 <code>my-app</code> 換成設定時指定的看板代號，再把待處理的卡片移到 <code>Ready</code>。</p>
+<pre><code>/super-board run my-app
+</code></pre>
+<p>看板會自動處理佇列中的卡片，直到清空或遇到阻礙。</p>
+<p><a id="how-it-works"></a></p>
+<div class="markdown-heading"><h2 class="heading-element">運作方式</h2><a id="運作方式" class="anchor" aria-label="Permalink: 運作方式" href="#運作方式"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>已有明確需求、只有初步構想，或正在處理錯誤？<a href="https://github.com/djpken/super-board/blob/main/docs/super-board/routing.md">任務分流規則</a>說明各種情況適用的指令，以及只有 1 至 5 張工單時，何時該用 <code>/implement-spec</code>。</p>
+<p align="center"><a href="https://youtu.be/aggJvNZxfKA" rel="nofollow"><img src="https://camo.githubusercontent.com/51f7d91f125fff0b39d0d8e03215f4af7a7fdd8478b3544e4a9f3b0020943b85/68747470733a2f2f692e7974696d672e636f6d2f76692f6167674a764e5a78664b412f6d617872657364656661756c742e6a7067" alt="觀看 Eric Tech 的 YouTube 示範" width="100%" data-canonical-src="https://i.ytimg.com/vi/aggJvNZxfKA/maxresdefault.jpg" style="max-width: 100%;"></a></p>
+<p align="center"><a href="https://youtu.be/aggJvNZxfKA" rel="nofollow"><strong>▶ 觀看影片《I Built a Self-Improving Software Factory》</strong></a></p>
+<p><a id="skills"></a></p>
+<div class="markdown-heading"><h2 class="heading-element">技能</h2><a id="技能" class="anchor" aria-label="Permalink: 技能" href="#技能"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>9 個技能（手動執行 5 個，看板自動執行 4 個）</strong>。搭配 <a href="https://github.com/mattpocock/skills">Matt Pocock 的技能</a>、ponytail、impeccable、humanizer、<a href="https://github.com/anthropics/claude-code-security-review">Anthropic 的安全審查</a>及 <a href="https://github.com/cloudflare/security-audit-skill">Cloudflare 的 security-audit</a> 使用。</p>
+
+<p><strong>手動執行（5 個技能）</strong></p>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/skills/super-board/README.md"><code>/super-board</code></a></td>
+<td>分批安排卡片，依序執行 Build、QA、Review，通過檢查後合併。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/skills/super-collect/README.md"><code>/super-collect</code></a></td>
+<td>找出並驗證問題，整理成報告供 /to-spec 和 /to-tickets 使用。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/skills/ui-refine-loop/README.md"><code>/ui-refine-loop</code></a></td>
+<td>反覆檢查並改善單一頁面或元件的設計。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/skills/visual/README.md"><code>/visual</code></a></td>
+<td>用單頁 HTML 圖解分支變更、計畫或程式碼結構。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/skills/git-sync/README.md"><code>/git-sync</code></a></td>
+<td>依變更目的分批提交，拉取並合併遠端變更，再推送並回報結果。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>看板自動執行（4 個技能）</strong></p>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/skills/super-build/README.md"><code>/super-build</code></a></td>
+<td>建立獨立工作樹，以最小的安全變更完成需求，執行測試並開立草稿 PR。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/skills/super-qa/README.md"><code>/super-qa</code></a></td>
+<td>收集測試證據與截圖，檢查測試缺口，必要時退回 Build。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/skills/super-review/README.md"><code>/super-review</code></a></td>
+<td>獨立審查變更，複查先前發現的問題，確認是否符合合併條件。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/skills/pr-security-review/README.md"><code>/pr-security-review</code></a></td>
+<td>由 super-qa 檢查每個 PR 的差異，只要發現安全漏洞，QA 就不通過。</td>
+</tr>
+</tbody>
+</table>
+
+<p>點選技能名稱即可閱讀個別說明。新增技能時，請撰寫 <code>SKILL.md</code> 與 <code>README.md</code>，在 <code>skills/families.json</code> 登記後執行 <code>python3 scripts/super-board-readme-sync.py</code> 更新表格。</p>
+<p><a id="commands"></a></p>
+<div class="markdown-heading"><h2 class="heading-element">指令速查</h2><a id="指令速查" class="anchor" aria-label="Permalink: 指令速查" href="#指令速查"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<pre><code>/super-board onboard          # 完成八步驟設定，可接續上次進度
+/super-board lint             # 找出模糊的驗收條件
+/super-board status           # 唯讀查看目前狀態
+/super-board run &lt;slug&gt;       # 處理指定看板的待辦卡片
+/super-board stop             # 停止執行中的代理
+/super-collect [source]       # 查找問題，整理成報告交給 /to-spec
+/ui-refine-loop &lt;route&gt;       # 反覆改善單一頁面
+/visual [recap|plan|path]     # 產生單頁 HTML 圖解
+/git-sync                     # 提交、拉取並推送變更
+</code></pre>
+<p>常用選項包括 <code>run --low|--high</code>、<code>run --codex[=&lt;model&gt;]</code> 和 <code>super-collect --since 30d</code>。</p>
+<p><a id="guards--hooks"></a></p>
+<div class="markdown-heading"><h2 class="heading-element">防護機制與掛鉤</h2><a id="防護機制與掛鉤" class="anchor" aria-label="Permalink: 防護機制與掛鉤" href="#防護機制與掛鉤"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>安裝後掛鉤會自動執行，使用 Python 標準函式庫，輸入與輸出均為 JSON。</p>
+<table>
+<thead>
+<tr>
+<th>機制</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/hooks/guard-worktree-path.py">guard-worktree-path</a></td>
+<td>限制 <code>git worktree add</code> 只能在 <code>.claude/worktrees/</code> 下建立工作樹。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/hooks/guard-secrets.py">guard-secrets</a></td>
+<td>阻擋讀取或透過管線傳送 dotenv、SSH 金鑰及憑證檔。可用 <code>super-board-env-check.sh</code> 查看變數名稱。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/hooks/guard-key-literals.py">guard-key-literals</a></td>
+<td>阻擋寫入疑似有效的 API 金鑰，並標示既有金鑰。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/hooks/guard-delete-outside.py">guard-delete-outside</a></td>
+<td>阻擋 <code>rm</code>、<code>find -delete</code> 和 <code>git clean</code> 刪除專案外的內容、<code>~</code> 或 <code>/</code>。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/hooks/guard-protected-push.py">guard-protected-push</a></td>
+<td>在 <code>onboard</code> 或用 <code>install.sh --protect-main</code> 啟用，禁止直接或強制推送至 main、master 或基底分支。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/scripts/super-board-readme-sync.py">README 同步</a></td>
+<td>pre-commit 和 PostToolUse 掛鉤會同步技能表格。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/hooks/cleanup-wt.py">cleanup-wt</a></td>
+<td>每次合併後及工作階段開始時，清除已合併的工作樹和分支，並留下復原檔。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/djpken/super-board/blob/main/scripts/super-board-merge-gate.sh">合併檢查</a></td>
+<td>鎖定已審查的提交，搭配最新基底執行 <code>verify_commands</code>。驗證通過後依 <code>merge_policy</code> 合併並執行獲准的資料庫遷移。未設定驗證指令時會中止設定。</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element">模型</h2><a id="模型" class="anchor" aria-label="Permalink: 模型" href="#模型"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>系統先用成本較低的模型評估每張卡片的難度，再依執行選項選擇模型。加上 <code>--codex</code> 時，所有階段都使用 Codex GPT 模型。</p>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>分級模型</th>
+<th>簡單</th>
+<th>中等</th>
+<th>困難</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/super-board run</code></td>
+<td>Haiku 4.5</td>
+<td>Sonnet 5.5</td>
+<td>Opus 5.5</td>
+<td>目前工作階段的模型</td>
+</tr>
+<tr>
+<td><code>/super-board run --low</code></td>
+<td>Haiku 4.5</td>
+<td>Haiku 4.5</td>
+<td>Sonnet 5.5</td>
+<td>Opus 5.5</td>
+</tr>
+<tr>
+<td><code>/super-board run --high</code></td>
+<td>Sonnet 5.5</td>
+<td>Opus 5.5</td>
+<td>Opus 5.5</td>
+<td>Opus 5.5</td>
+</tr>
+<tr>
+<td><code>/super-board run --codex</code></td>
+<td>gpt-6-luna</td>
+<td>gpt-6.1-sol</td>
+<td>gpt-6.1-sol</td>
+<td>gpt-6-astra</td>
+</tr>
+<tr>
+<td><code>/super-board run --codex --low</code></td>
+<td>gpt-6-luna</td>
+<td>gpt-6-luna</td>
+<td>gpt-6.1-sol</td>
+<td>gpt-6.1-sol</td>
+</tr>
+<tr>
+<td><code>/super-board run --codex --high</code></td>
+<td>gpt-6-luna</td>
+<td>gpt-6-astra</td>
+<td>gpt-6-astra</td>
+<td>gpt-6-astra</td>
+</tr>
+</tbody>
+</table>
+<p><code>/super-board run --codex=&lt;model&gt;</code> 會略過分級，所有卡片都使用指定模型。</p>
+<p>在 Codex 中會自動選用 Codex 模型。Codex 會從 <code>.agents/skills/</code> 載入技能，支援符號連結。確認該目錄下有 <code>super-board</code>，再輸入 <code>$super-board run</code>。</p>
+<div class="markdown-heading"><h2 class="heading-element">撰寫規範</h2><a id="撰寫規範" class="anchor" aria-label="Permalink: 撰寫規範" href="#撰寫規範"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>本套件與安裝套件的專案都採用相同的<a href="./writing-standard/" rel="nofollow">撰寫規範</a>，涵蓋提交訊息、工單、PR 說明與留言。</p>
+<details>
+<summary><strong>從 2.x 升級</strong></summary>
+<ol>
+<li>重新執行安裝指令。</li>
+<li>執行 <code>/super-board onboard</code>，第一步會備份並升級。</li>
+<li>先在看板副本上測試 <code>board-migrate --dry-run</code>。</li>
+</ol>
+<p><a href="https://github.com/djpken/super-board/blob/main/RELEASE-NOTES.md#upgrading-from-2x">完整升級說明</a></p>
+</details>
+<div class="markdown-heading"><h2 class="heading-element">致謝</h2><a id="致謝" class="anchor" aria-label="Permalink: 致謝" href="#致謝"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>MIT © Eric Tech (<a href="https://github.com/djpken/super-board/blob/main/LICENSE">LICENSE</a>). 本專案採用 <a href="https://github.com/obra/superpowers">obra/superpowers</a>, <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>, <a href="https://github.com/BuilderIO/skills">BuilderIO/skills</a> 及 <a href="https://github.com/tt-a1i/archify">tt-a1i/archify</a>。 <code>pr-security-review</code> 移植自 <a href="https://github.com/anthropics/claude-code-security-review">anthropics/claude-code-security-review</a> (MIT © 2025 Anthropic, <a href="https://github.com/djpken/super-board/blob/main/skills/pr-security-review/LICENSE">授權聲明</a>)。<code>security-audit</code> 來自 <a href="https://github.com/cloudflare/security-audit-skill">cloudflare/security-audit-skill</a> (MIT © 2025-2026 Cloudflare, Inc.)，安裝時從原始儲存庫下載，未隨套件附上。</p>
+<hr>
+<p align="center">
+<a href="https://erictechpro.github.io/super-board/" rel="nofollow">上游網站</a> ·
+<a href="./skill-map/" rel="nofollow">技能地圖</a> ·
+<a href="./writing-standard/" rel="nofollow">撰寫規範</a> ·
+<a href="./onboarding/" rel="nofollow">設定模擬器</a> ·
+<a href="./impeccable/" rel="nofollow">Impeccable 地圖</a> ·
+<a href="./pstack/" rel="nofollow">pstack 地圖</a> ·
+<a href="./security-audit/" rel="nofollow">安全稽核地圖</a> ·
+<a href="https://github.com/djpken/super-board/blob/main/RELEASE-NOTES.md">版本說明</a> ·
+<a href="https://github.com/djpken/super-board/blob/main/RELEASING.md">發布檢查</a> ·
+<a href="https://youtu.be/nX_bGyIOFM4" rel="nofollow">YouTube 示範</a>
+</p>
+<p align="center"><sub>原作者 Eric Tech</sub></p>
+<div class="markdown-heading"><h3 class="heading-element">確認執行代理可用的技能</h3><a id="確認執行代理可用的技能" class="anchor" aria-label="Permalink: 確認執行代理可用的技能" href="#確認執行代理可用的技能"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>設定和派工時，系統會檢查目前 Claude 或 Codex 環境能否讀到非空的 <code>SKILL.md</code>。缺少必要技能時，系統會在認領卡片或啟動代理前停止。鎖定檔或其他外掛快取無法取代技能檔。</p>
+<p><code>scripts/super-board-skills-ready.py</code> 管理各階段的相依技能、覆寫設定與兩種 ponytail 備援方案。QA 必須有內附的 <code>pr-security-review</code>，缺少選用的 Cloudflare <code>security-audit</code> 仍可執行。即使設定時檢查全部輔助技能未通過，個別卡片仍可能符合執行條件。唯讀檢查不會安裝技能。明確要求 <code>onboard</code> 修復後，系統會在安裝後重新檢查檔案。</p>
+<p>命令列接受 <code>--home &lt;fixture-home&gt;</code> 和 <code>--catalog &lt;active-skills.json&gt;</code>。啟動程式也可透過 <code>SUPER_BOARD_SKILLS_HOME</code> 和 <code>SUPER_BOARD_SKILLS_CATALOG</code> 取得相同清單，兩者都不會切換實際執行環境。清單格式如下。</p>
+<div class="highlight highlight-source-json"><pre>{<span class="pl-ent">"host"</span>:<span class="pl-s"><span class="pl-pds">"</span>codex<span class="pl-pds">"</span></span>,<span class="pl-ent">"skills"</span>:[{<span class="pl-ent">"name"</span>:<span class="pl-s"><span class="pl-pds">"</span>vendor:skill<span class="pl-pds">"</span></span>,<span class="pl-ent">"path"</span>:<span class="pl-s"><span class="pl-pds">"</span>/exact/SKILL.md<span class="pl-pds">"</span></span>,<span class="pl-ent">"enabled"</span>:<span class="pl-c1">true</span>,<span class="pl-ent">"scope"</span>:<span class="pl-s"><span class="pl-pds">"</span>project<span class="pl-pds">"</span></span>,<span class="pl-ent">"project_root"</span>:<span class="pl-s"><span class="pl-pds">"</span>/exact/project<span class="pl-pds">"</span></span>}]}</pre></div>
+<p>使用者層級的技能請設定 <code>"scope":"user"</code>。補齊技能後，請手動重新啟動。檢查只確認技能檔可用，未驗證內容或外部工具。</p>
+</main></body></html>
