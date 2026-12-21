@@ -18,7 +18,7 @@ for v in $values; do
 done
 [ "$n" -ge 3 ] || fail "expected at least claude, codex and opencode, got: $values"
 
-# README links the page from the Install section (between ## Install and the next ## heading).
-awk '/^## Install/{on=1; next} /^## /{on=0} on' README.md | grep -q '(docs/hosts.md)' \
+# README links the page from the Install section (between ## 安裝 and the next ## heading).
+awk '/^## 安裝/{on=1; next} /^## /{on=0} on' README.md | grep -q '(docs/hosts.md)' \
   || fail "README Install section must link docs/hosts.md"
 echo "PASS: test-hosts-doc.sh ($n hosts)"
