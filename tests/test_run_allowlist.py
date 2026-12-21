@@ -16,6 +16,10 @@ CALLERS = [
     ROOT / "skills/super-build/SKILL.md",
     ROOT / "skills/super-qa/SKILL.md",
     ROOT / "skills/super-review/SKILL.md",
+    *(ROOT / "skills" / lane / "references" / file for lane, file in [
+        ("super-build", "dispatch.md"), ("super-qa", "qa-setup.md"),
+        ("super-qa", "qa-traversal.md"), ("super-review", "review-flow.md"),
+    ]),
 ]
 # Not on the base list on purpose: the legacy dispatcher is spawned by the user, and the
 # merge gate is offered with the merge lines (onboard -> Permissions), listed below the base.

@@ -26,7 +26,7 @@
 #       (ui-refine-loop only labels a UI ticket; a human can run /ui-refine-loop —
 #        the board never triggers it)
 #
-# Project resolution (per super-qa/SKILL.md → "Project resolution"):
+# Project resolution (per super-qa/references/qa-setup.md → "Project resolution"):
 #   owner  $SUPER_QA_PROJECT_OWNER, else the current repo's owner
 #   title  $SUPER_QA_PROJECT_TITLE, else "Super Ultimate QA"
 # Never falls back to the repo's primary project — column semantics differ.

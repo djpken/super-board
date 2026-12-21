@@ -1,8 +1,12 @@
 ---
 name: pr-security-review
-description: Security review of one PR's diff against its base branch — high-confidence, exploitable vulnerabilities only (injection, auth bypass, crypto and secrets, code execution, data exposure), each false-positive-filtered by a parallel sub-task. The super-qa Tester lane runs it on every PR; each finding fails QA and goes back to Build. Use when the user says "pr security review", "/pr-security-review", or wants a security pass on a branch or PR diff. Not Claude Code's built-in /security-review; for a deep whole-repo audit use security-audit.
+description: >-
+  由 super-qa 檢查每個 PR 的差異，只要發現安全漏洞，QA 就不通過。
+  Security review of one PR's diff against its base branch — high-confidence, exploitable vulnerabilities only (injection, auth bypass, crypto and secrets, code execution, data exposure), each false-positive-filtered by a parallel sub-task. The super-qa Tester lane runs it on every PR; each finding fails QA and goes back to Build. Use when the user says "pr security review", "/pr-security-review", or wants a security pass on a branch or PR diff. Not Claude Code's built-in /security-review; for a deep whole-repo audit use security-audit.
 allowed-tools: Bash(git diff:*), Bash(git status:*), Bash(git log:*), Bash(git show:*), Bash(git remote show:*), Bash(git fetch:*), Bash(gh pr view:*), Read, Glob, Grep, LS, Task
 ---
+
+除非使用者另有指定，對使用者的提問、說明、進度、報告及產出中的自然語言預設使用台灣正體中文（zh-TW）。範例中的英文敘述也套用此規則。保留程式碼、指令、識別字、原文引述、固定英文欄位與機器解析格式，遵守專案指定的語言規範。
 
 <!--
 Ported from anthropics/claude-code-security-review, .claude/commands/security-review.md

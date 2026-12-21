@@ -1,21 +1,21 @@
 {
   "you_type": {
-    "title": "You type — 5 skills",
+    "title": "手動執行",
     "skills": {
-      "super-board": "Orchestrator: plans waves, runs Build → QA → Review, merges when green.",
-      "super-collect": "Finds problems, verifies them, writes a findings doc for /to-spec and /to-tickets.",
-      "ui-refine-loop": "Critique → refine loop that polishes one page or component.",
-      "visual": "One HTML page: branch recap, plan, or codebase map with diagrams.",
-      "git-sync": "Commit per logical change, merge-pull, push without force, report."
+      "super-board": "分批安排卡片，依序執行 Build、QA、Review，通過檢查後合併。",
+      "super-collect": "找出並驗證問題，整理成報告供 /to-spec 和 /to-tickets 使用。",
+      "ui-refine-loop": "反覆檢查並改善單一頁面或元件的設計。",
+      "visual": "用單頁 HTML 圖解分支變更、計畫或程式碼結構。",
+      "git-sync": "依變更目的分批提交，拉取並合併遠端變更，再推送並回報結果。"
     }
   },
   "board_runs": {
-    "title": "The board runs — 4 skills",
+    "title": "看板自動執行",
     "skills": {
-      "super-build": "Builder lane: worktree, smallest safe change, tests, draft PR.",
-      "super-qa": "Tester lane: evidence, test-gap check, screenshots, or bounce to Build.",
-      "super-review": "Reviewer lane: own hypotheses, remembers prior findings, merge gate.",
-      "pr-security-review": "Security pass on every PR diff; super-qa runs it, findings fail QA."
+      "super-build": "建立獨立工作樹，以最小的安全變更完成需求，執行測試並開立草稿 PR。",
+      "super-qa": "收集測試證據與截圖，檢查測試缺口，必要時退回 Build。",
+      "super-review": "獨立審查變更，複查先前發現的問題，確認是否符合合併條件。",
+      "pr-security-review": "由 super-qa 檢查每個 PR 的差異，只要發現安全漏洞，QA 就不通過。"
     }
   }
 }

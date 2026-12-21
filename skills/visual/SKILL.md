@@ -1,7 +1,11 @@
 ---
 name: visual
-description: Turn the current work into one polished, self-contained HTML visual page — a recap of a branch's changes, a plan, a map of a folder, endpoint set, or architecture, or an interactive drill-down map of a skill pack or system (zoom, pan, click a node for details, double-click to open its inner view). Use when the user runs /visual or asks to visualise, picture, or visually recap a branch, PR, diff, plan, or part of a codebase, or to map a skill pack, its lanes, scripts, and hooks.
+description: >-
+  用單頁 HTML 圖解分支變更、計畫或程式碼結構。
+  Turn the current work into one polished, self-contained HTML visual page — a recap of a branch's changes, a plan, a map of a folder, endpoint set, or architecture, or an interactive drill-down map of a skill pack or system (zoom, pan, click a node for details, double-click to open its inner view). Use when the user runs /visual or asks to visualise, picture, or visually recap a branch, PR, diff, plan, or part of a codebase, or to map a skill pack, its lanes, scripts, and hooks.
 ---
+
+除非使用者另有指定，對使用者的提問、說明、進度、報告及產出中的自然語言預設使用台灣正體中文（zh-TW）。範例中的英文敘述也套用此規則。保留程式碼、指令、識別字、原文引述、固定英文欄位與機器解析格式，遵守專案指定的語言規範。
 
 # /visual
 

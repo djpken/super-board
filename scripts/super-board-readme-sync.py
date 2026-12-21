@@ -10,8 +10,7 @@ Reads each skill's `name` and `description` frontmatter, groups skills by
 skills/families.json (you_type / board_runs, one brief each, under 15 words; an
 empty brief falls back to the description's first sentence), and
 replaces everything between <!-- skills:start --> and <!-- skills:end -->. Also
-updates every "N skills (N you type, N the board runs)" count, "**N skills**",
-the "— N skills" in each family title, and the skills badge.
+updates the localized skill totals, family titles and skills badge.
 
 Exit codes: 0 ok / rewritten, 1 stale (--check), 2 bad input (a skill missing
 from families.json or vice versa, a brief of 15+ words, missing markers).
@@ -81,15 +80,15 @@ def render() -> tuple[str, dict[str, int]]:
     parts: list[str] = []
     for fam_key, fam in families.items():
         counts[fam_key] = len(fam["skills"])
-        title = re.sub(r"— \d+ ", f"— {len(fam['skills'])} ", fam["title"])
-        parts += [f"**{title}**", "", "| Skill | What it does |", "|---|---|"]
+        title = f"{fam['title']}（{counts[fam_key]} 個技能）"
+        parts += [f"**{title}**", "", "| 技能 | 用途 |", "|---|---|"]
         for skill, brief in fam["skills"].items():
             fm = frontmatter(on_disk[skill])
             name = fm.get("name") or skill
             if not fm.get("description"):
                 die(f"skills/{skill}/SKILL.md has no description frontmatter")
             if not brief:  # no brief: first sentence of the description, cut to 14 words
-                words = re.split(r"(?<=[.!?])\s", fm["description"], 1)[0].split()
+                words = re.split(r"(?<=[.!?])\s|(?<=[。！？])", fm["description"], maxsplit=1)[0].split()
                 brief = " ".join(words[:14]) + ("…" if len(words) > 14 else "")
             if len(brief.split()) >= 15:
                 die(f"brief for {skill} is {len(brief.split())} words; keep it under 15")
@@ -107,10 +106,9 @@ def sync(text: str) -> str:
     head, rest = text.split(START, 1)
     _, tail = rest.split(END, 1)
     text = f"{head}{START}\n{table}{END}{tail}"
-    text = re.sub(r"\*\*\d+ skills\*\*", f"**{total} skills**", text)
     typed, lanes = counts.get("you_type", 0), counts.get("board_runs", 0)
-    text = re.sub(r"\d+ skills \(\d+ you type, \d+ the board runs\)",
-                  f"{total} skills ({typed} you type, {lanes} the board runs)", text)
+    text = re.sub(r"\d+ 個技能（手動執行 \d+ 個，看板自動執行 \d+ 個）",
+                  f"{total} 個技能（手動執行 {typed} 個，看板自動執行 {lanes} 個）", text)
     text = re.sub(r"badge/skills-\d+-", f"badge/skills-{total}-", text)
     return text
 

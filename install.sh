@@ -22,7 +22,7 @@
 # Settings and run state (.claude/settings.json, .claude/super-board/) stay put.
 #
 # Output is grouped with emojis, one line per group of files (failures still name
-# the file). Environment: SUPER_BOARD_QUIET_NEXT=1 prints only the "🔧 installing"
+# the file). Environment: SUPER_BOARD_QUIET_NEXT=1 prints only the "🔧 正在安裝"
 # group — get.sh sets it and prints its own header and summary around it.
 #
 # An older super-board already in the target (a different skills/super-board/VERSION,
@@ -45,11 +45,11 @@ for arg in "$@"; do
     --hosts) want_hosts=1 ;;
     --hosts=*) ASKED_HOSTS="$ASKED_HOSTS,${arg#--hosts=}" ;;
     -h|--help) sed -n '2,30p' "$0"; exit 0 ;;
-    -*) echo "unknown option: $arg" >&2; exit 64 ;;
+    -*) echo "未知選項 $arg" >&2; exit 64 ;;
     *) TARGET="$arg" ;;
   esac
 done
-[ "$want_hosts" -eq 0 ] || { echo "--hosts needs a list, e.g. --hosts claude,codex" >&2; exit 64; }
+[ "$want_hosts" -eq 0 ] || { echo "--hosts 需要清單，例如 --hosts claude,codex" >&2; exit 64; }
 TARGET="${TARGET:-$PWD}"
 
 # Primary: the board and its lanes. Secondary: standalone helpers the lanes
@@ -59,7 +59,7 @@ PRIMARY_SKILLS="super-board super-build super-qa super-review super-collect"
 SECONDARY_SKILLS="visual git-sync ui-refine-loop pr-security-review"
 
 if [ ! -d "$TARGET" ]; then
-  echo "target directory not found: $TARGET" >&2
+  echo "找不到目標目錄 $TARGET" >&2
   exit 64
 fi
 
@@ -69,7 +69,7 @@ add_host() { case " $HOSTS " in *" $1 "*) ;; *) HOSTS="$HOSTS $1" ;; esac; }
 for h in $(echo "$ASKED_HOSTS" | tr ',' ' '); do
   case "$h" in
     claude|codex|opencode) add_host "$h" ;;
-    *) echo "unknown host: $h (use claude, codex or opencode)" >&2; exit 64 ;;
+    *) echo "未知的主機類型 $h （請使用 claude、codex 或 opencode）" >&2; exit 64 ;;
   esac
 done
 for h in codex opencode; do [ ! -d "$TARGET/.$h" ] || add_host "$h"; done
@@ -108,7 +108,7 @@ if [ -n "$PREV_VERSION" ]; then
 fi
 
 [ -n "$QUIET" ] || echo "🧩 super-board $PACK_VERSION → $TARGET"
-echo "🔧 installing"
+echo "🔧 正在安裝"
 
 # Resolve all skill paths before replacing anything. A destination can contain
 # the pack (or a linked source skill); clearing it would destroy our input.
@@ -127,7 +127,7 @@ for skill in sys.argv[4:]:
         if src == dest:
             continue
         if dest == root or dest in root.parents or dest in src.parents or src in dest.parents:
-            sys.exit(f"    ✗ refusing to install {skill}: source and destination overlap ({dest})")
+            sys.exit(f"    ✗ 拒絕安裝 {skill}，來源與目的地重疊（{dest}）")
 PY
 
 mkdir -p "$SHARED/skills" "$SHARED/bin" "$SHARED/workflows"
@@ -148,11 +148,11 @@ install_skill() {
     # 190 entries on a real repo on 2026-08-20 before this comment existed.
     resolved=$(cd -P "$dest" 2>/dev/null && pwd) || resolved=""
     if [ -z "$resolved" ]; then
-      echo "    ✗ $skill is a symlink pointing nowhere — skipping rather than replacing it" >&2
+      echo "    ✗ $skill 的符號連結失效，已略過" >&2
       return 1
     fi
     dest="$resolved"
-    note=" (via symlink → ${resolved#$TARGET/})"
+    note=" (符號連結 → ${resolved#$TARGET/})"
   fi
 
   # Belt and braces: whatever the resolution produced, it must be a path ENDING
@@ -160,14 +160,14 @@ install_skill() {
   # blast radius of being wrong here is the user's entire skills tree.
   case "$dest" in
     */"$skill") : ;;
-    *) echo "    ✗ refusing to write $skill: resolved to '$dest', which is not a $skill directory" >&2
+    *) echo "    ✗ 拒絕寫入 $skill，解析後的「$dest」並非 $skill 目錄" >&2
        return 1 ;;
   esac
 
   # A self-vendored project can expose this very source through one or more
   # links. There is nothing to copy in that case; clearing dest erases src too.
   if [ "$REPO_ROOT/skills/$skill" -ef "$dest" ]; then
-    echo "   ✓ $skill already uses the source directory"
+    echo "   ✓ $skill 已使用來源目錄"
     return 0
   fi
 
@@ -220,7 +220,7 @@ link_entry() {
 
 for skill in $PRIMARY_SKILLS $SECONDARY_SKILLS; do
   if [ ! -d "$REPO_ROOT/skills/$skill" ]; then
-    echo "    ✗ missing $skill in repo — skipping" >&2
+    echo "    ✗ 儲存庫缺少 $skill，已略過" >&2
     continue
   fi
   install_skill "$skill" "$SHARED/skills/$skill" || true
@@ -273,9 +273,9 @@ for host in $HOSTS; do
   done
 done
 if [ "$COPIED" -eq 1 ]; then
-  echo "   ✓ skills, scripts and workflows → .agents/ (copied into $LINKED: no symlinks here)"
+  echo "   ✓ 技能、腳本與工作流程 → .agents/ (不支援符號連結，已複製到 $LINKED)"
 else
-  echo "   ✓ skills, scripts and workflows → .agents/ (linked from $LINKED)"
+  echo "   ✓ 技能、腳本與工作流程 → .agents/ (連結來源為 $LINKED)"
 fi
 
 SETTINGS_PY="$REPO_ROOT/scripts/super-board-settings.py"
@@ -288,10 +288,10 @@ merge_settings() {
   local had=0 res rc=0
   [ -f "$TARGET/.claude/settings.json" ] && had=1
   res=$(python3 "$SETTINGS_PY" hooks "$TARGET/.claude/settings.json" "$@" 2>&1) || rc=$?
-  if [ "$rc" -eq 2 ]; then printf '%s\n' "$res" >&2; echo "not valid JSON — left untouched"
-  elif echo "$res" | grep -q "already present"; then echo "already present"
-  elif [ "$had" -eq 1 ]; then echo "backup kept"
-  else echo "new file"; fi
+  if [ "$rc" -eq 2 ]; then printf '%s\n' "$res" >&2; echo "JSON 格式無效，已保留原檔"
+  elif echo "$res" | grep -q "already present"; then echo "設定已存在"
+  elif [ "$had" -eq 1 ]; then echo "已保留備份"
+  else echo "新檔案"; fi
 }
 
 if [ "$HOOKS" -eq 1 ]; then
@@ -299,13 +299,13 @@ if [ "$HOOKS" -eq 1 ]; then
   SNIPPETS="$REPO_ROOT/hooks/settings-snippet.json"
   if [ "$PROTECT" -eq 1 ]; then SNIPPETS="$SNIPPETS $REPO_ROOT/hooks/settings-protect-main.json"; fi
   # shellcheck disable=SC2086
-  echo "   🛡️  $n guard hooks → .claude/settings.json ($(merge_settings $SNIPPETS))"
+  echo "   🛡️  $n 個防護掛鉤 → .claude/settings.json ($(merge_settings $SNIPPETS))"
 elif [ "$PROTECT" -eq 1 ]; then
   # --no-hooks --protect-main: the one guard asked for, nothing else. This is the
   # command onboard names when its protect-main question finds no guard script.
-  echo "   🛡️  --no-hooks: only the push guard → .claude/settings.json ($(merge_settings "$REPO_ROOT/hooks/settings-protect-main.json"))"
+  echo "   🛡️  --no-hooks 僅安裝推送防護 → .claude/settings.json ($(merge_settings "$REPO_ROOT/hooks/settings-protect-main.json"))"
 else
-  echo "   ⏭️  guard hooks skipped (--no-hooks)"
+  echo "   ⏭️  已略過防護掛鉤（--no-hooks）"
 fi
 
 # AGENTS.md: a re-install refreshes the managed super-board block and touches
@@ -314,11 +314,11 @@ if [ -f "$TARGET/AGENTS.md" ] && grep -q '^<!-- super-board:begin' "$TARGET/AGEN
   python3 "$REPO_ROOT/scripts/super-board-agents-md.py" block --root "$TARGET" \
     --template "$REPO_ROOT/skills/super-board/references/agents-md-block.md" \
     --version "$PACK_VERSION" >/dev/null 2>&1 \
-    && echo "   📜 AGENTS.md: super-board block refreshed" \
-    || echo "   ! AGENTS.md: couldn't refresh the super-board block — onboard repairs it"
+    && echo "   📜 AGENTS.md 的 super-board 區段已更新" \
+    || echo "   ! 無法更新 AGENTS.md 的 super-board 區段，onboard 會修復"
 fi
 if [ -f "$TARGET/CLAUDE.md" ] && ! grep -m1 -v '^[[:space:]]*$' "$TARGET/CLAUDE.md" | grep -qx '@AGENTS.md'; then
-  echo "   ! CLAUDE.md holds its own rules — onboard offers a merge"
+  echo "   ! CLAUDE.md 已有規則，onboard 可協助合併"
 fi
 
 # Upgrade record for onboard's 🔍 Checks (it migrates config, labels, columns).
@@ -335,10 +335,10 @@ rec = {"from": old.get("from", frm), "to": to, "added_skills": sorted(set(old.ge
        "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
 json.dump(rec, open(path, "w"), indent=2)
 PY
-  echo "   ⬆️  upgrade from $PREV_VERSION — onboard finishes it (config, labels, columns)"
+  echo "   ⬆️  從舊版升級，原版本為 $PREV_VERSION，onboard 會完成設定、標籤與欄位更新"
 fi
 
 if [ -z "$QUIET" ]; then
-  echo "🎉 super-board $PACK_VERSION is installed"
-  echo "👉 next: open Claude Code here and run /super-board onboard"
+  echo "🎉 super-board $PACK_VERSION 安裝完成"
+  echo "👉 下一步請在此目錄開啟 Claude Code，執行 /super-board onboard"
 fi

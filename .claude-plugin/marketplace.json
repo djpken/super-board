@@ -1,14 +1,17 @@
 {
   "name": "super-board",
-  "description": "Eric Tech's super-board pack: an autonomous GitHub Project board runner and its lane skills.",
-  "owner": { "name": "Eric Tech", "url": "https://github.com/EricTechPro" },
+  "description": "Eric Tech 的 super-board 台灣正體中文版，自動處理 GitHub Project 看板任務。",
+  "owner": {
+    "name": "Eric Tech",
+    "url": "https://github.com/EricTechPro"
+  },
   "plugins": [
     {
       "name": "super-board",
       "source": "./",
-      "description": "Autonomous GitHub Project board runner: super-board, super-build, super-qa, super-review, super-collect, visual, git-sync, ui-refine-loop, pr-security-review (security pass on every PR; onboard adds Cloudflare's on-demand security-audit). After install, run /super-board onboard to add the guard hooks, .claude/bin scripts and workflows a plugin cannot ship.",
+      "description": "自動處理 GitHub Project 看板任務，預設使用台灣正體中文。提供 super-board、super-build、super-qa、super-review、super-collect、visual、git-sync、ui-refine-loop 和 pr-security-review。super-qa 會用 Anthropic 的審查流程檢查每個 PR。安裝外掛後執行 /super-board:super-board onboard，補齊防護掛鉤、.claude/bin 腳本、工作流程與可手動執行的 Cloudflare security-audit。",
       "category": "development",
-      "homepage": "https://github.com/EricTechPro/super-board"
+      "homepage": "https://github.com/djpken/super-board"
     }
   ]
 }

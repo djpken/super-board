@@ -38,6 +38,7 @@ T="$WORK/t1"; mkdir -p "$T"; : > "$NPX_LOG"
 out=$(bash "$GET" --target "$T" 2>&1) || fail "default install exited non-zero: $out"
 for s in super-board super-build super-qa super-review super-collect visual git-sync ui-refine-loop pr-security-review; do
   [ -f "$T/.claude/skills/$s/SKILL.md" ] || fail "skill $s not installed"
+  grep -q zh-TW "$T/.claude/skills/$s/SKILL.md" || fail "missing zh-TW default in $s"
 done
 [ -x "$T/.claude/bin/super-board-run.sh" ] || fail "dispatcher script not installed"
 [ -f "$T/.claude/workflows/super-board-wave.js" ] || fail "workflow not installed"
@@ -66,8 +67,8 @@ T="$WORK/t4"; mkdir -p "$T"; : > "$NPX_LOG"
 printf '{"skills":{"tdd":{"source":"mattpocock/skills"},"security-audit":{"source":"cloudflare/security-audit-skill"}}}\n' > "$T/skills-lock.json"
 out=$(bash "$GET" --target "$T" 2>&1) || fail "install with helpers present failed"
 [ ! -s "$NPX_LOG" ] || fail "helper skills already present, but npx was called"
-echo "$out" | grep -q '^🧠 helper skills: already installed$' || fail "summary should say helper skills are already installed"
-echo "$out" | grep -q '^🔒 security-audit: already installed$' || fail "summary should say security-audit is already installed"
+echo "$out" | grep -q '^🧠 輔助技能：先前已安裝$' || fail "summary should say helper skills are 先前已安裝"
+echo "$out" | grep -q '^🔒 security-audit：先前已安裝$' || fail "summary should say security-audit is 先前已安裝"
 
 # 4b — only Matt Pocock's skills in the lock file: security-audit alone is fetched.
 T="$WORK/t4b"; mkdir -p "$T"; : > "$NPX_LOG"
@@ -75,7 +76,7 @@ printf '{"skills":{"tdd":{"source":"mattpocock/skills"}}}\n' > "$T/skills-lock.j
 out=$(bash "$GET" --target "$T" 2>&1) || fail "install with only mattpocock present failed"
 ! grep -q 'mattpocock/skills' "$NPX_LOG" || fail "mattpocock/skills already present, but npx fetched it"
 grep -q 'cloudflare/security-audit-skill' "$NPX_LOG" || fail "security-audit missing, but npx did not fetch it"
-echo "$out" | grep -q '^🔒 security-audit: installed$' || fail "security-audit line wrong: $out"
+echo "$out" | grep -q '^🔒 security-audit：安裝完成$' || fail "security-audit line wrong: $out"
 
 # 5 — a target that isn't a directory is refused, and nothing is written.
 : > "$WORK/a-file"
@@ -102,9 +103,9 @@ out=$(bash "$GET" --target "$T" 2>&1) || fail "grouped-output install failed: $o
 order=$(printf '%s\n' "$out" | grep -oE '^(🧩|🔍|📦|🔧|🧠|🔒|🎉|👉)' | tr -d '\n')
 [ "$order" = "🧩🔍📦🔧🧠🔒🎉👉" ] || fail "groups out of order ($order): $out"
 printf '%s\n' "$out" | grep -q '^   ✓ curl · tar · python3 · gh · jq · node$' || fail "checks line wrong: $out"
-printf '%s\n' "$out" | grep -q '^   🛡️  6 guard hooks → .claude/settings.json (new file)$' || fail "guard line wrong: $out"
-printf '%s\n' "$out" | grep -q '^   ! CLAUDE.md holds its own rules — onboard offers a merge$' || fail "CLAUDE.md hint missing: $out"
-printf '%s\n' "$out" | grep -q '^🧠 helper skills: installed$' || fail "helper line wrong: $out"
+printf '%s\n' "$out" | grep -q '^   🛡️  6 個防護掛鉤 → .claude/settings.json (新檔案)$' || fail "guard line wrong: $out"
+printf '%s\n' "$out" | grep -q '^   ! CLAUDE.md 已有規則，onboard 可協助合併$' || fail "CLAUDE.md hint missing: $out"
+printf '%s\n' "$out" | grep -q '^🧠 輔助技能：安裝完成$' || fail "helper line wrong: $out"
 [ "$(printf '%s\n' "$out" | wc -l | tr -d ' ')" -le 13 ] || fail "output should stay ≤ 13 lines: $out"
 
 # 9 — Node missing: the checks line marks it ✗ and helper skills wait for 🔍 Checks.
@@ -116,7 +117,22 @@ for t in bash id curl tar gzip python3 mktemp mkdir rm dirname tr cp ln chmod gr
 done
 out=$(PATH="$NOBIN" bash "$GET" --target "$T" 2>&1) || fail "install without node failed: $out"
 printf '%s\n' "$out" | grep -q '✗ node' || fail "missing node should be marked ✗: $out"
-printf '%s\n' "$out" | grep -q '^🧠 helper skills: skipped — 🔍 Checks will fix this$' || fail "helper line should defer to Checks: $out"
-printf '%s\n' "$out" | grep -q '^🔒 security-audit: skipped — 🔍 Checks will fix this$' || fail "security-audit line should defer to Checks: $out"
+printf '%s\n' "$out" | grep -q '^🧠 輔助技能：已略過，🔍 Checks 會補裝$' || fail "helper line should defer to Checks: $out"
+printf '%s\n' "$out" | grep -q '^🔒 security-audit：已略過，🔍 Checks 會補裝$' || fail "security-audit line should defer to Checks: $out"
 
-echo "PASS: test-get.sh (10 cases)"
+# Check the real download URL without contacting GitHub.
+cat > "$WORK/bin/curl" <<'EOF'
+#!/bin/sh
+echo "$2" > "$URL_LOG"
+exit 1
+EOF
+chmod +x "$WORK/bin/curl"
+export URL_LOG="$WORK/url"
+unset SUPER_BOARD_TARBALL SUPER_BOARD_REPO SUPER_BOARD_REF
+if bash "$GET" --target "$T" >/dev/null 2>&1; then fail "curl error ignored"; fi
+[ "$(cat "$URL_LOG")" = "https://codeload.github.com/djpken/super-board/tar.gz/main" ] || fail "wrong default URL"
+SUPER_BOARD_REPO=example/pack SUPER_BOARD_REF=dev bash "$GET" --target "$T" --ref v1 >/dev/null 2>&1 || true
+[ "$(cat "$URL_LOG")" = "https://codeload.github.com/example/pack/tar.gz/v1" ] || fail "wrong ref override"
+bash -s -- --help < "$GET" | grep -q '預設為 main' || fail "missing piped help"
+
+echo "PASS: test-get.sh (11 cases)"
