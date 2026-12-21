@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>super-board writing standard</title>
-<meta name="description" content="How super-board writes commits, PR bodies, tickets and comments.">
+<title>super-board 寫作規範</title>
+<meta name="description" content="說明 super-board 如何撰寫提交訊息、PR 內文、任務和留言。">
 <!-- Generated from index.html (the pick-a-format carousel) by keeping each slide's chosen option. -->
 <style>
 
@@ -89,79 +89,79 @@ a{color:var(--accent)}
 <header class="top"><div class="in">
   <a class="logo" href="../"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="4" y="4" width="88" height="88" rx="20" fill="#0d1117" stroke="#3d444d" stroke-width="2"/><rect x="14" y="16" width="20" height="64" rx="5" fill="#fff" fill-opacity=".08"/><rect x="38" y="16" width="20" height="64" rx="5" fill="#fff" fill-opacity=".08"/><rect x="62" y="16" width="20" height="64" rx="5" fill="#fff" fill-opacity=".08"/><rect x="17" y="20" width="14" height="10" rx="2.5" fill="#d97757"/><rect x="17" y="33" width="14" height="10" rx="2.5" fill="#d97757" fill-opacity=".55"/><rect x="41" y="20" width="14" height="10" rx="2.5" fill="#58a6ff"/><rect x="65" y="20" width="14" height="10" rx="2.5" fill="#3fb950"/><rect x="65" y="33" width="14" height="10" rx="2.5" fill="#3fb950"/><rect x="65" y="46" width="14" height="10" rx="2.5" fill="#3fb950"/></svg>super-board</a><span class="vpill"><span data-sb-version="v">v3.3.0</span></span>
   <span class="sp"></span>
-  <a class="lk hide-s" href="../skill-map/">Skill map</a>
+  <a class="lk hide-s" href="../skill-map/">技能地圖</a>
   <a class="lk" href="https://github.com/djpken/super-board">GitHub</a>
-  <button class="tbtn" id="tt" type="button" aria-label="Toggle light or dark theme">Theme</button>
+  <button class="tbtn" id="tt" type="button" aria-label="切換淺色或深色主題">主題</button>
 </div></header>
 <main class="page">
-<h1>Writing standard</h1>
-<p class="lead">How super-board writes commits, PR bodies, tickets and comments, in the pack and in every project it is installed in. The rules live in <a href="https://github.com/djpken/super-board/blob/main/skills/super-board/references/writing-standard.md"><code>writing-standard.md</code></a>.</p>
-<nav class="toc" aria-label="Sections"><a href="#commit">Commit</a><a href="#status">PR status card</a><a href="#problem">PR · Problem</a><a href="#solution">PR · Solution</a><a href="#ac">Acceptance criteria</a><a href="#history">Iteration history</a><a href="#beforeafter">Before | After</a><a href="#risk">Risk</a><a href="#ticket">Ticket</a><a href="#evidence">Bug · Evidence</a><a href="#comment">Lane comment</a><a href="#agents">AGENTS.md section</a></nav>
-<section class="ref" id="commit"><h2>Commit</h2><p class="purpose">The commit message, in the super-board repo and every project it is installed in. Emoji map: ✨ feat · 🐛 fix · 🔧 chore · ♻️ refactor · 🧪 test · ⚡ perf · 📝 docs · 👷 ci · 💄 ui · 🔒 security · ⏪ revert · 🚧 wip. Squash merge = PR title + bullet body.</p><div class="card"><div class="chead">Short bullets</div><div class="render">
-<pre>🐛 [fix] receipts: show a size error over 10 MB
+<h1>寫作規範</h1>
+<p class="lead">super-board 套件本身及安裝此套件的所有專案，都依照這套規範撰寫提交訊息、PR 內文、任務和留言。完整規則見 <a href="https://github.com/djpken/super-board/blob/main/skills/super-board/references/writing-standard.md"><code>writing-standard.md</code></a>。</p>
+<nav class="toc" aria-label="章節"><a href="#commit">提交訊息</a><a href="#status">PR 狀態卡</a><a href="#problem">PR · 問題</a><a href="#solution">PR · 解法</a><a href="#ac">驗收條件</a><a href="#history">迭代紀錄</a><a href="#beforeafter">修改前 | 修改後</a><a href="#risk">風險</a><a href="#ticket">任務</a><a href="#evidence">錯誤 · 佐證</a><a href="#comment">各階段留言</a><a href="#agents">AGENTS.md 段落</a></nav>
+<section class="ref" id="commit"><h2>提交訊息</h2><p class="purpose">super-board 儲存庫及所有安裝此套件的專案都使用這種提交訊息格式。表情符號對照表： ✨ feat · 🐛 fix · 🔧 chore · ♻️ refactor · 🧪 test · ⚡ perf · 📝 docs · 👷 ci · 💄 ui · 🔒 security · ⏪ revert · 🚧 wip。壓縮合併時，使用 PR 標題並以條列方式撰寫內文。</p><div class="card"><div class="chead">簡短條列</div><div class="render">
+<pre>🐛 [fix] 收據: 檔案超過 10 MB 時顯示大小限制
 
-- 413 now shows "File too large"
-- client checks size before upload
-- e2e covers desktop + mobile
+- 收到 413 時會顯示「檔案過大」
+- 用戶端在上傳前檢查檔案大小
+- 端對端測試涵蓋桌機版與手機版
 
 Closes #790
-Co-Authored-By: Claude …</pre></div></div></section><section class="ref" id="status"><h2>PR status card</h2><p class="purpose">The first line of the PR. It says where the PR stands.</p><div class="card"><div class="chead">GitHub alert</div><div class="render">
-<div class="alert"><div class="t">ⓘ Note</div>⏳ In review · round 1 · ✅ 2/3 AC · Closes #790</div>
-<div class="alert tip"><div class="t">💡 Tip</div>✅ Merged · <code>9c41e07</code></div>
-<div class="alert warn"><div class="t">⚠ Warning</div>🛑 Blocked · needs Eric</div>
+Co-Authored-By: Claude …</pre></div></div></section><section class="ref" id="status"><h2>PR 狀態卡</h2><p class="purpose">在 PR 內文第一行標明目前狀態。</p><div class="card"><div class="chead">GitHub 提示框</div><div class="render">
+<div class="alert"><div class="t">ⓘ 注意</div>⏳ 審查中 · 第 1 輪 · ✅ 已通過 2/3 項驗收條件 · Closes #790</div>
+<div class="alert tip"><div class="t">💡 提示</div>✅ 已合併 · <code>9c41e07</code></div>
+<div class="alert warn"><div class="t">⚠ 警告</div>🛑 受阻 · 需要 Eric 處理</div>
 <pre>&gt; [!NOTE]
-&gt; ⏳ In review · round 1 · ✅ 2/3 AC · Closes #790</pre></div></div></section><section class="ref" id="problem"><h2>PR · Problem</h2><p class="purpose">Where it happens, who sees it, how to get there (one step per line), and what happened.</p><div class="card"><div class="chead">Lettered under Where</div><div class="render">
-<h3>Problem</h3>
+&gt; ⏳ 審查中 · 第 1 輪 · ✅ 已通過 2/3 項驗收條件 · Closes #790</pre></div></div></section><section class="ref" id="problem"><h2>PR · 問題</h2><p class="purpose">說明問題發生的位置、受影響的使用者、重現步驟（每行一步）和實際結果。</p><div class="card"><div class="chead">在「發生位置」下用英文字母列出步驟</div><div class="render">
+<h3>問題</h3>
 <ol>
-<li><b>Where:</b> Receipts page, <code>/dashboard/receipts</code>
-  <ol><li>Sign in</li><li>Click <i>Receipts</i> in the sidebar</li><li>Drag a 12 MB PDF onto <i>Drop receipts here</i></li></ol></li>
-<li><b>Who:</b> any signed-in user (free plan)</li>
-<li><b>What happened:</b> the spinner never stops
-<svg class="mock" viewBox="0 0 320 180" width="320" role="img" aria-label="before screenshot"><rect width="320" height="180" fill="#fafafa"/><rect width="320" height="22" fill="#111827"/><text x="8" y="15" font-size="9" fill="#fff" font-weight="700">BookZero</text><rect x="0" y="22" width="60" height="158" fill="#f3f4f6"/><rect x="8" y="34" width="44" height="6" rx="3" fill="#d1d5db"/><rect x="8" y="48" width="44" height="6" rx="3" fill="#2563eb"/><rect x="8" y="62" width="44" height="6" rx="3" fill="#d1d5db"/><rect x="72" y="50" width="240" height="100" rx="8" fill="#fff" stroke="#cbd5e1" stroke-dasharray="5 4"/><circle cx="192.0" cy="100" r="13" fill="none" stroke="#e5e7eb" stroke-width="4"/><path d="M192.0 87 a13 13 0 0 1 13 13" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><text x="192.0" y="142.0" font-size="9" text-anchor="middle" fill="#6b7280">Uploading…</text><circle cx="192.0" cy="100" r="30" fill="none" stroke="#dc2626" stroke-width="2.5"/><text x="72" y="168" font-size="8" fill="#9ca3af">receipts · desktop</text></svg></li>
-</ol></div></div></section><section class="ref" id="solution"><h2>PR · Solution</h2><p class="purpose">What we did.</p><div class="card"><div class="chead">Plain bullets</div><div class="render">
-<h3>Solution</h3><ul><li>413 shows "File too large (max 10 MB)"</li><li>Client checks size before upload</li><li>One limit constant for client + server</li></ul></div></div></section><section class="ref" id="ac"><h2>Acceptance criteria</h2><p class="purpose">A checklist. Unchecked means not verified, with a one-line reason.</p><div class="card"><div class="chead">Checklist + proof line</div><div class="render">
-<h3>Acceptance criteria</h3><ul>
-<li class="task"><input type="checkbox" checked disabled>12 MB file shows the size message in 1 s<span class="why">↳ <code>upload-size.spec.ts:14</code></span></li>
-<li class="task"><input type="checkbox" checked disabled>No request over 10 MB<span class="why">↳ spec asserts 0 calls · HAR</span></li>
-<li class="task"><input type="checkbox" disabled>No new Sentry events after deploy<span class="why">↳ not verified: needs prod deploy · Eric</span></li></ul></div></div></section><section class="ref" id="history"><h2>Iteration history</h2><p class="purpose">The lane timeline. GitHub markdown can't run JavaScript, so the time is fixed when the lane writes it.</p><div class="card"><div class="chead">Local time from config</div><div class="render">
-<table><tr><th>Lane</th><th>Done</th><th>Time</th><th>Details</th></tr>
-<tr><td>🔨 builder</td><td>✅</td><td>Oct 2, 10:02 EDT</td><td>draft</td></tr>
-<tr><td>🔍 qa</td><td>❌ v1</td><td>Oct 2, 10:40 EDT</td><td>mobile hidden</td></tr>
-<tr><td>🔍 qa</td><td>✅ v2</td><td>Oct 2, 11:55 EDT</td><td>runs/…-v2/</td></tr></table>
-<p class="muted">config <code>timezone: America/Toronto</code>. Onboarding sets it to the machine's time zone.</p></div></div></section><section class="ref" id="beforeafter"><h2>Before | After</h2><p class="purpose">For UI changes. Images are committed on the branch and embedded by a raw URL pinned to the sha.</p><div class="card"><div class="chead">Two-column table</div><div class="render">
-<h3>Before | After</h3>
-<table class="ba"><tr><th></th><th>Before <code>5a2363b</code></th><th>After <code>3f9c2a1</code></th></tr>
-<tr><td><b>Desktop</b></td><td><svg class="mock" viewBox="0 0 320 180" width="320" role="img" aria-label="before screenshot"><rect width="320" height="180" fill="#fafafa"/><rect width="320" height="22" fill="#111827"/><text x="8" y="15" font-size="9" fill="#fff" font-weight="700">BookZero</text><rect x="0" y="22" width="60" height="158" fill="#f3f4f6"/><rect x="8" y="34" width="44" height="6" rx="3" fill="#d1d5db"/><rect x="8" y="48" width="44" height="6" rx="3" fill="#2563eb"/><rect x="8" y="62" width="44" height="6" rx="3" fill="#d1d5db"/><rect x="72" y="50" width="240" height="100" rx="8" fill="#fff" stroke="#cbd5e1" stroke-dasharray="5 4"/><circle cx="192.0" cy="100" r="13" fill="none" stroke="#e5e7eb" stroke-width="4"/><path d="M192.0 87 a13 13 0 0 1 13 13" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><text x="192.0" y="142.0" font-size="9" text-anchor="middle" fill="#6b7280">Uploading…</text><circle cx="192.0" cy="100" r="30" fill="none" stroke="#dc2626" stroke-width="2.5"/><text x="72" y="168" font-size="8" fill="#9ca3af">receipts · desktop</text></svg></td><td><svg class="mock" viewBox="0 0 320 180" width="320" role="img" aria-label="after screenshot"><rect width="320" height="180" fill="#fafafa"/><rect width="320" height="22" fill="#111827"/><text x="8" y="15" font-size="9" fill="#fff" font-weight="700">BookZero</text><rect x="0" y="22" width="60" height="158" fill="#f3f4f6"/><rect x="8" y="34" width="44" height="6" rx="3" fill="#d1d5db"/><rect x="8" y="48" width="44" height="6" rx="3" fill="#2563eb"/><rect x="8" y="62" width="44" height="6" rx="3" fill="#d1d5db"/><rect x="72" y="30" width="240" height="16" rx="4" fill="#fef2f2" stroke="#fca5a5"/><text x="80" y="41" font-size="8.5" fill="#b91c1c">File too large (max 10 MB)</text><rect x="72" y="50" width="240" height="100" rx="8" fill="#fff" stroke="#cbd5e1" stroke-dasharray="5 4"/><text x="192.0" y="104" font-size="9" text-anchor="middle" fill="#6b7280">Drop receipts here</text><text x="72" y="168" font-size="8" fill="#9ca3af">receipts · desktop</text></svg></td></tr>
-<tr><td><b>Mobile</b></td><td><svg class="mock m" viewBox="0 0 150 220" width="150" role="img" aria-label="before screenshot"><rect width="150" height="220" fill="#fafafa"/><rect width="150" height="22" fill="#111827"/><text x="8" y="15" font-size="9" fill="#fff" font-weight="700">BookZero</text><rect x="8" y="50" width="134" height="90" rx="8" fill="#fff" stroke="#cbd5e1" stroke-dasharray="5 4"/><circle cx="75.0" cy="95" r="13" fill="none" stroke="#e5e7eb" stroke-width="4"/><path d="M75.0 82 a13 13 0 0 1 13 13" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><text x="75.0" y="137.0" font-size="9" text-anchor="middle" fill="#6b7280">Uploading…</text><circle cx="75.0" cy="95" r="30" fill="none" stroke="#dc2626" stroke-width="2.5"/><text x="8" y="206" font-size="8" fill="#9ca3af">receipts · mobile</text></svg></td><td><svg class="mock m" viewBox="0 0 150 220" width="150" role="img" aria-label="after screenshot"><rect width="150" height="220" fill="#fafafa"/><rect width="150" height="22" fill="#111827"/><text x="8" y="15" font-size="9" fill="#fff" font-weight="700">BookZero</text><rect x="8" y="30" width="134" height="16" rx="4" fill="#fef2f2" stroke="#fca5a5"/><text x="16" y="41" font-size="8.5" fill="#b91c1c">File too large (max 10 MB)</text><rect x="8" y="50" width="134" height="90" rx="8" fill="#fff" stroke="#cbd5e1" stroke-dasharray="5 4"/><text x="75.0" y="99" font-size="9" text-anchor="middle" fill="#6b7280">Drop receipts here</text><text x="8" y="206" font-size="8" fill="#9ca3af">receipts · mobile</text></svg></td></tr></table></div></div></section><section class="ref" id="risk"><h2>Risk</h2><p class="purpose">What could break, and what limits the damage. If it merged with a red check, Risk says which check and why.</p><div class="card"><div class="chead">Level + one line</div><div class="render">
-<h3>Risk</h3><p>🟢 <b>Low</b>. Limit read from one constant; no plan differences.</p></div></div></section><section class="ref" id="ticket"><h2>Ticket</h2><p class="purpose">Problem · Context · Fix · Acceptance criteria · Risk · Blocked by. Context uses one step per line.</p><div class="card"><div class="chead">Lettered under Where</div><div class="render">
-<p><b>🐛 [bug] receipts: spinner never stops over 10 MB</b></p>
-<h3>Problem</h3><p>A 12 MB PDF spins forever. The 413 is never handled.</p>
-<h3>Context</h3><ol><li><b>Where:</b> <code>/dashboard/receipts</code><ol><li>Sign in as owner</li><li>Click <i>Receipts</i></li><li>Drag <code>12mb.pdf</code> onto the drop zone</li></ol></li><li><b>Who:</b> any signed-in user</li></ol>
-<svg class="mock" viewBox="0 0 320 180" width="320" role="img" aria-label="before screenshot"><rect width="320" height="180" fill="#fafafa"/><rect width="320" height="22" fill="#111827"/><text x="8" y="15" font-size="9" fill="#fff" font-weight="700">BookZero</text><rect x="0" y="22" width="60" height="158" fill="#f3f4f6"/><rect x="8" y="34" width="44" height="6" rx="3" fill="#d1d5db"/><rect x="8" y="48" width="44" height="6" rx="3" fill="#2563eb"/><rect x="8" y="62" width="44" height="6" rx="3" fill="#d1d5db"/><rect x="72" y="50" width="240" height="100" rx="8" fill="#fff" stroke="#cbd5e1" stroke-dasharray="5 4"/><circle cx="192.0" cy="100" r="13" fill="none" stroke="#e5e7eb" stroke-width="4"/><path d="M192.0 87 a13 13 0 0 1 13 13" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><text x="192.0" y="142.0" font-size="9" text-anchor="middle" fill="#6b7280">Uploading…</text><circle cx="192.0" cy="100" r="30" fill="none" stroke="#dc2626" stroke-width="2.5"/><text x="72" y="168" font-size="8" fill="#9ca3af">receipts · desktop</text></svg>
-<h3>Fix</h3><p>Map 413 to the size message; check size first.</p>
-<h3>Acceptance criteria</h3><ul><li class="task"><input type="checkbox" disabled>Size message within 1 s</li><li class="task"><input type="checkbox" disabled>No request over 10 MB</li></ul>
-<h3>Risk</h3><p>Limit in two places → one constant.</p>
-<h3>Blocked by</h3><ul><li>None.</li></ul></div></div></section><section class="ref" id="evidence"><h2>Bug · Evidence</h2><p class="purpose">For agents. All 12 rows; an empty row says <code>n/a, why</code>.</p><div class="card"><div class="chead">Folded table</div><div class="render">
-<h3>Evidence</h3><details><summary>12 rows · Sentry BOOKZERO-3F1 · 14 users</summary><table><tr><td><b>Steps</b></td><td>1. sign in 2. Receipts 3. drop <code>12mb.pdf</code></td></tr><tr><td><b>Expected / actual</b></td><td>size message / endless spinner</td></tr><tr><td><b>Error + stack</b></td><td><code>PayloadTooLargeError</code> · <code>route.ts:48</code></td></tr><tr><td><b>Request / trace ID</b></td><td><code>req_01JB8…7QK</code></td></tr><tr><td><b>Sentry</b></td><td>BOOKZERO-3F1</td></tr><tr><td><b>PostHog replay</b></td><td>replay 0193…b7</td></tr><tr><td><b>Logs</b></td><td><code>413 size=12.4MB</code></td></tr><tr><td><b>HAR / API sample</b></td><td><code>POST /api/receipts/upload → 413</code></td></tr><tr><td><b>Env + release</b></td><td>staging · v1.42.0 · <code>5a2363b</code></td></tr><tr><td><b>First / last seen</b></td><td>Sep 28 · Oct 2</td></tr><tr><td><b>Screenshots</b></td><td>embedded raw URL · <code>receipts-desktop.png</code></td></tr><tr><td><b>Users affected</b></td><td>14 (7 days)</td></tr></table></details></div></div></section><section class="ref" id="comment"><h2>Lane comment</h2><p class="purpose">The head is <code>[role] [label] status</code>, then what was done, what's left, and who's next. The reviewer report is one comment, edited in place each round. All prose goes through humanizer.</p><div class="card"><div class="chead">Short sections</div><div class="render">
-<div class="cm"><div class="ch">super-board commented</div><div class="cb">
-<p class="hd">[qa] [report] ❌ failing · round 1</p>
-<p><b>Did:</b> ran AC1–AC2, desktop + mobile</p>
-<p>✅ AC2 no request over 10 MB</p>
-<p>❌ AC1 mobile: message under keyboard</p>
-<p><b>Next:</b> builder</p></div></div></div></div></section><section class="ref" id="agents"><h2>AGENTS.md section</h2><p class="purpose">What install writes into a project. <code>CLAUDE.md</code> = <code>@AGENTS.md</code>.</p><div class="card"><div class="chead">Tables + caps rules</div><div class="render">
-<pre>## Writing (super-board)
-| Thing  | Format                      |
-|--------|-----------------------------|
-| title  | `emoji [type] scope: subj`  |
-| PR     | card · Problem · Solution · |
-|        | AC · history · B|A · Risk  |
-| ticket | Problem · Context · Fix ·   |
-|        | AC · Risk · Blocked by      |
+<li><b>發生位置：</b>收據頁面， <code>/dashboard/receipts</code>
+  <ol><li>登入</li><li>點選側邊欄的「<i>收據</i>」</li><li>將 12 MB 的 PDF 拖曳到「<i>將收據拖放到這裡</i>」</li></ol></li>
+<li><b>受影響的使用者：</b>所有已登入的使用者（免費方案）</li>
+<li><b>實際結果：</b>載入圖示一直轉個不停
+<svg class="mock" viewBox="0 0 320 180" width="320" role="img" aria-label="修改前的螢幕截圖"><rect width="320" height="180" fill="#fafafa"/><rect width="320" height="22" fill="#111827"/><text x="8" y="15" font-size="9" fill="#fff" font-weight="700">BookZero</text><rect x="0" y="22" width="60" height="158" fill="#f3f4f6"/><rect x="8" y="34" width="44" height="6" rx="3" fill="#d1d5db"/><rect x="8" y="48" width="44" height="6" rx="3" fill="#2563eb"/><rect x="8" y="62" width="44" height="6" rx="3" fill="#d1d5db"/><rect x="72" y="50" width="240" height="100" rx="8" fill="#fff" stroke="#cbd5e1" stroke-dasharray="5 4"/><circle cx="192.0" cy="100" r="13" fill="none" stroke="#e5e7eb" stroke-width="4"/><path d="M192.0 87 a13 13 0 0 1 13 13" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><text x="192.0" y="142.0" font-size="9" text-anchor="middle" fill="#6b7280">上傳中…</text><circle cx="192.0" cy="100" r="30" fill="none" stroke="#dc2626" stroke-width="2.5"/><text x="72" y="168" font-size="8" fill="#9ca3af">收據 · 桌機版</text></svg></li>
+</ol></div></div></section><section class="ref" id="solution"><h2>PR · 解法</h2><p class="purpose">說明做了哪些修改。</p><div class="card"><div class="chead">一般條列</div><div class="render">
+<h3>解法</h3><ul><li>收到 413 時顯示「檔案過大（上限 10 MB）」</li><li>用戶端在上傳前檢查檔案大小</li><li>用戶端與伺服器共用同一個常數來設定上限</li></ul></div></div></section><section class="ref" id="ac"><h2>驗收條件</h2><p class="purpose">以檢查清單列出驗收條件。尚未驗證的項目不勾選，並用一行說明原因。</p><div class="card"><div class="chead">檢查清單附一行佐證</div><div class="render">
+<h3>驗收條件</h3><ul>
+<li class="task"><input type="checkbox" checked disabled>上傳 12 MB 的檔案時，1 秒內顯示大小限制<span class="why">↳ <code>upload-size.spec.ts:14</code></span></li>
+<li class="task"><input type="checkbox" checked disabled>檔案超過 10 MB 時不送出請求<span class="why">↳ 測試確認呼叫次數為 0 · HAR</span></li>
+<li class="task"><input type="checkbox" disabled>部署後 Sentry 未出現新事件<span class="why">↳ 尚未驗證，需先部署到正式環境 · Eric</span></li></ul></div></div></section><section class="ref" id="history"><h2>迭代紀錄</h2><p class="purpose">依時間列出各階段的進度。GitHub Markdown 無法執行 JavaScript，因此各階段寫入的時間不會隨讀者的時區變動。</p><div class="card"><div class="chead">依設定的時區顯示當地時間</div><div class="render">
+<table><tr><th>階段</th><th>完成狀態</th><th>時間</th><th>詳細資訊</th></tr>
+<tr><td>🔨 開發</td><td>✅</td><td>10 月 2 日 10:02 EDT</td><td>草稿</td></tr>
+<tr><td>🔍 品質驗證</td><td>❌ v1</td><td>10 月 2 日 10:40 EDT</td><td>手機版訊息被遮住</td></tr>
+<tr><td>🔍 品質驗證</td><td>✅ v2</td><td>10 月 2 日 11:55 EDT</td><td>runs/…-v2/</td></tr></table>
+<p class="muted">設定檔中的 <code>timezone: America/Toronto</code> 取自初始設定時電腦使用的時區。</p></div></div></section><section class="ref" id="beforeafter"><h2>修改前 | 修改後</h2><p class="purpose">變更介面時，將圖片提交到該分支，再使用指定提交 SHA 的原始檔網址嵌入圖片。</p><div class="card"><div class="chead">雙欄表格</div><div class="render">
+<h3>修改前 | 修改後</h3>
+<table class="ba"><tr><th></th><th>修改前 <code>5a2363b</code></th><th>修改後 <code>3f9c2a1</code></th></tr>
+<tr><td><b>桌機版</b></td><td><svg class="mock" viewBox="0 0 320 180" width="320" role="img" aria-label="修改前的螢幕截圖"><rect width="320" height="180" fill="#fafafa"/><rect width="320" height="22" fill="#111827"/><text x="8" y="15" font-size="9" fill="#fff" font-weight="700">BookZero</text><rect x="0" y="22" width="60" height="158" fill="#f3f4f6"/><rect x="8" y="34" width="44" height="6" rx="3" fill="#d1d5db"/><rect x="8" y="48" width="44" height="6" rx="3" fill="#2563eb"/><rect x="8" y="62" width="44" height="6" rx="3" fill="#d1d5db"/><rect x="72" y="50" width="240" height="100" rx="8" fill="#fff" stroke="#cbd5e1" stroke-dasharray="5 4"/><circle cx="192.0" cy="100" r="13" fill="none" stroke="#e5e7eb" stroke-width="4"/><path d="M192.0 87 a13 13 0 0 1 13 13" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><text x="192.0" y="142.0" font-size="9" text-anchor="middle" fill="#6b7280">上傳中…</text><circle cx="192.0" cy="100" r="30" fill="none" stroke="#dc2626" stroke-width="2.5"/><text x="72" y="168" font-size="8" fill="#9ca3af">收據 · 桌機版</text></svg></td><td><svg class="mock" viewBox="0 0 320 180" width="320" role="img" aria-label="修改後的螢幕截圖"><rect width="320" height="180" fill="#fafafa"/><rect width="320" height="22" fill="#111827"/><text x="8" y="15" font-size="9" fill="#fff" font-weight="700">BookZero</text><rect x="0" y="22" width="60" height="158" fill="#f3f4f6"/><rect x="8" y="34" width="44" height="6" rx="3" fill="#d1d5db"/><rect x="8" y="48" width="44" height="6" rx="3" fill="#2563eb"/><rect x="8" y="62" width="44" height="6" rx="3" fill="#d1d5db"/><rect x="72" y="30" width="240" height="16" rx="4" fill="#fef2f2" stroke="#fca5a5"/><text x="80" y="41" font-size="8.5" fill="#b91c1c">檔案過大（上限 10 MB）</text><rect x="72" y="50" width="240" height="100" rx="8" fill="#fff" stroke="#cbd5e1" stroke-dasharray="5 4"/><text x="192.0" y="104" font-size="9" text-anchor="middle" fill="#6b7280">將收據拖放到這裡</text><text x="72" y="168" font-size="8" fill="#9ca3af">收據 · 桌機版</text></svg></td></tr>
+<tr><td><b>手機版</b></td><td><svg class="mock m" viewBox="0 0 150 220" width="150" role="img" aria-label="修改前的螢幕截圖"><rect width="150" height="220" fill="#fafafa"/><rect width="150" height="22" fill="#111827"/><text x="8" y="15" font-size="9" fill="#fff" font-weight="700">BookZero</text><rect x="8" y="50" width="134" height="90" rx="8" fill="#fff" stroke="#cbd5e1" stroke-dasharray="5 4"/><circle cx="75.0" cy="95" r="13" fill="none" stroke="#e5e7eb" stroke-width="4"/><path d="M75.0 82 a13 13 0 0 1 13 13" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><text x="75.0" y="137.0" font-size="9" text-anchor="middle" fill="#6b7280">上傳中…</text><circle cx="75.0" cy="95" r="30" fill="none" stroke="#dc2626" stroke-width="2.5"/><text x="8" y="206" font-size="8" fill="#9ca3af">收據 · 手機版</text></svg></td><td><svg class="mock m" viewBox="0 0 150 220" width="150" role="img" aria-label="修改後的螢幕截圖"><rect width="150" height="220" fill="#fafafa"/><rect width="150" height="22" fill="#111827"/><text x="8" y="15" font-size="9" fill="#fff" font-weight="700">BookZero</text><rect x="8" y="30" width="134" height="16" rx="4" fill="#fef2f2" stroke="#fca5a5"/><text x="16" y="41" font-size="8.5" fill="#b91c1c">檔案過大（上限 10 MB）</text><rect x="8" y="50" width="134" height="90" rx="8" fill="#fff" stroke="#cbd5e1" stroke-dasharray="5 4"/><text x="75.0" y="99" font-size="9" text-anchor="middle" fill="#6b7280">將收據拖放到這裡</text><text x="8" y="206" font-size="8" fill="#9ca3af">收據 · 手機版</text></svg></td></tr></table></div></div></section><section class="ref" id="risk"><h2>風險</h2><p class="purpose">說明哪些功能可能出問題，以及如何限制影響範圍。若有檢查未通過仍合併，請註明是哪一項及原因。</p><div class="card"><div class="chead">風險等級與一行說明</div><div class="render">
+<h3>風險</h3><p>🟢 <b>低</b>。所有方案都從同一個常數讀取上限。</p></div></div></section><section class="ref" id="ticket"><h2>任務</h2><p class="purpose">問題 · 背景 · 修正方式 · 驗收條件 · 風險 · 阻礙因素。背景中的操作步驟每行寫一步。</p><div class="card"><div class="chead">在「發生位置」下用英文字母列出步驟</div><div class="render">
+<p><b>🐛 [bug] 收據: 檔案超過 10 MB 時載入圖示轉個不停</b></p>
+<h3>問題</h3><p>上傳 12 MB 的 PDF 時，載入圖示轉個不停。程式未處理 413 回應。</p>
+<h3>背景</h3><ol><li><b>發生位置：</b><code>/dashboard/receipts</code><ol><li>以擁有者身分登入</li><li>點選「<i>收據</i>」</li><li>將 <code>12mb.pdf</code> 拖曳到上傳區</li></ol></li><li><b>受影響的使用者：</b>所有已登入的使用者</li></ol>
+<svg class="mock" viewBox="0 0 320 180" width="320" role="img" aria-label="修改前的螢幕截圖"><rect width="320" height="180" fill="#fafafa"/><rect width="320" height="22" fill="#111827"/><text x="8" y="15" font-size="9" fill="#fff" font-weight="700">BookZero</text><rect x="0" y="22" width="60" height="158" fill="#f3f4f6"/><rect x="8" y="34" width="44" height="6" rx="3" fill="#d1d5db"/><rect x="8" y="48" width="44" height="6" rx="3" fill="#2563eb"/><rect x="8" y="62" width="44" height="6" rx="3" fill="#d1d5db"/><rect x="72" y="50" width="240" height="100" rx="8" fill="#fff" stroke="#cbd5e1" stroke-dasharray="5 4"/><circle cx="192.0" cy="100" r="13" fill="none" stroke="#e5e7eb" stroke-width="4"/><path d="M192.0 87 a13 13 0 0 1 13 13" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><text x="192.0" y="142.0" font-size="9" text-anchor="middle" fill="#6b7280">上傳中…</text><circle cx="192.0" cy="100" r="30" fill="none" stroke="#dc2626" stroke-width="2.5"/><text x="72" y="168" font-size="8" fill="#9ca3af">收據 · 桌機版</text></svg>
+<h3>修正方式</h3><p>收到 413 時顯示大小限制，並在上傳前先檢查檔案大小。</p>
+<h3>驗收條件</h3><ul><li class="task"><input type="checkbox" disabled>1 秒內顯示大小限制</li><li class="task"><input type="checkbox" disabled>檔案超過 10 MB 時不送出請求</li></ul>
+<h3>風險</h3><p>將兩處的上限設定整合為一個常數。</p>
+<h3>阻礙因素</h3><ul><li>無。</li></ul></div></div></section><section class="ref" id="evidence"><h2>錯誤 · 佐證</h2><p class="purpose">供代理程式使用。保留全部 12 列，沒有資料時填寫 <code>n/a, 原因</code>。</p><div class="card"><div class="chead">可展開的表格</div><div class="render">
+<h3>佐證</h3><details><summary>共 12 列 · Sentry BOOKZERO-3F1 · 14 名使用者</summary><table><tr><td><b>重現步驟</b></td><td>1. 登入 2. 點選收據 3. 拖放 <code>12mb.pdf</code></td></tr><tr><td><b>預期結果 / 實際結果</b></td><td>顯示大小限制 / 載入圖示轉個不停</td></tr><tr><td><b>錯誤與堆疊追蹤</b></td><td><code>PayloadTooLargeError</code> · <code>route.ts:48</code></td></tr><tr><td><b>請求 / 追蹤 ID</b></td><td><code>req_01JB8…7QK</code></td></tr><tr><td><b>Sentry</b></td><td>BOOKZERO-3F1</td></tr><tr><td><b>PostHog 重播</b></td><td>重播 0193…b7</td></tr><tr><td><b>紀錄檔</b></td><td><code>413 size=12.4MB</code></td></tr><tr><td><b>HAR / API 範例</b></td><td><code>POST /api/receipts/upload → 413</code></td></tr><tr><td><b>環境與版本</b></td><td>staging · v1.42.0 · <code>5a2363b</code></td></tr><tr><td><b>首次 / 最近一次發生</b></td><td>9 月 28 日 · 10 月 2 日</td></tr><tr><td><b>螢幕截圖</b></td><td>已透過原始檔網址嵌入 · <code>receipts-desktop.png</code></td></tr><tr><td><b>受影響的使用者</b></td><td>14 人（7 天內）</td></tr></table></details></div></div></section><section class="ref" id="comment"><h2>各階段留言</h2><p class="purpose">以 <code>[角色] [標籤] 狀態</code> 開頭，接著說明已完成的工作、待辦事項和下一位接手者。審查報告只留一則留言，每輪直接更新。所有敘述都用 humanizer 潤飾。</p><div class="card"><div class="chead">簡短分段</div><div class="render">
+<div class="cm"><div class="ch">super-board 留言</div><div class="cb">
+<p class="hd">[qa] [report] ❌ 未通過 · 第 1 輪</p>
+<p><b>已完成：</b>在桌機版與手機版驗證 AC1 和 AC2</p>
+<p>✅ AC2 檔案超過 10 MB 時不送出請求</p>
+<p>❌ AC1 手機版的訊息被鍵盤遮住</p>
+<p><b>下一位接手者：</b>開發代理程式（builder）</p></div></div></div></div></section><section class="ref" id="agents"><h2>AGENTS.md 段落</h2><p class="purpose">安裝時寫入專案的內容。<code>CLAUDE.md</code> 的內容為 <code>@AGENTS.md</code>。</p><div class="card"><div class="chead">表格與強調禁令的規則</div><div class="render">
+<pre>## 寫作規範 (super-board)
+| 項目 | 格式                               |
+|------|------------------------------------|
+| 標題 | `表情符號 [類型] 範圍: 摘要`       |
+| PR   | 狀態卡 · 問題 · 解法 ·             |
+|      | 驗收條件 · 紀錄 · 前後對照 · 風險  |
+| 任務 | 問題 · 背景 · 修正方式 ·           |
+|      | 驗收條件 · 風險 · 阻礙因素         |
 
-- NEVER put arrows in steps. one per line.
-- NEVER link screenshots. embed raw URL.
-- DON'T list files in comments.</pre></div></div></section>
-<p class="foot">Examples use a sample receipts bug (#790). <a href="../">← super-board</a></p>
+- 步驟中禁止使用箭頭。每行寫一步。
+- 禁止只貼截圖連結。請用原始檔網址嵌入圖片。
+- 不要在留言中列出檔案清單。</pre></div></div></section>
+<p class="foot">本頁以收據上傳錯誤（#790）為例。 <a href="../">← super-board</a></p>
 </main>
 <script>
 (function(){
